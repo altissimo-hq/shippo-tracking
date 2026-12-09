@@ -7,12 +7,22 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
       - id: mixed-line-ending
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.11.13
+  # Use the ruff that pyproject.toml pins (poetry sync --with dev), so the
+  # version is set in one place and Renovate updates it there
+  - repo: local
     hooks:
       - id: ruff
-        args: ['--fix']
+        name: ruff
+        entry: ruff check --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
       - id: ruff-format
+        name: ruff-format
+        entry: ruff format
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.44.0
     hooks:
