@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
 ### Changed
 
 - The `firestore` extra accepts `altissimo-firedantic` 0.23 as well as 0.22.4
@@ -42,5 +44,6 @@ name is unchanged (`altissimo.shippo_tracking`).
 - A publish workflow that uploads tagged releases (`v*`) to PyPI, and the
   current branch to TestPyPI when run by hand, through Trusted Publishing.
 
-[Unreleased]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/altissimo-hq/shippo-tracking/releases/tag/v0.2.1
