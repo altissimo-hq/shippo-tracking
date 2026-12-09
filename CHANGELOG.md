@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The `firestore` extra accepts `altissimo-firedantic` 0.23 as well as 0.22.4
+  (`>=0.22.4,<0.24`).
+- Tested on Python 3.14 and 3.15, and listed in the package classifiers.
+
 ## [0.2.1] - 2026-09-28
 
 First release published to PyPI, as `altissimo-shippo-tracking`. The import

@@ -1944,4 +1944,4 @@ firestore = ["altissimo-firedantic", "google-cloud-firestore"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "351e76ed10c25f8b857015dfc838b9dec114ce25698c4eda20ccba7188d7e7f8"
+content-hash = "6473d876e57b48b27c5aa4f06a031bcd7ca6de2d7839b1a2f367a87e19e81a5e"

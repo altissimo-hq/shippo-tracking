@@ -9,8 +9,14 @@ on:
   workflow_dispatch:
 
 jobs:
+  ci:
+    name: CI
+    # The same lint, test matrix and integration tests as pull requests
+    uses: ./.github/workflows/ci.yml
+
   build:
-    name: Test and build
+    name: Build
+    needs: ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -18,8 +24,6 @@ jobs:
         with:
           python-version: "3.15"
       - run: pipx install poetry==2.4.1
-      - run: poetry sync --with dev --all-extras
-      - run: poetry run pytest -q
       - name: Check the tag matches the package version
         if: startsWith(github.ref, 'refs/tags/')
         run: |

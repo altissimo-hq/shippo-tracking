@@ -57,9 +57,11 @@ Inject your own logic for when a package is delivered:
 ```python
 from altissimo.shippo_tracking import ShippoService, ShippoTrackingDetail
 
+
 def handle_delivery(detail: ShippoTrackingDetail):
     print(f"Package {detail.tracking_number} delivered!")
     # Send email, update order, notify team, etc.
+
 
 service = ShippoService(on_delivery=handle_delivery)
 ```
