@@ -138,6 +138,16 @@ class ShippoTrackingEvent(BaseModel):
         return v
 
 
+def sort_tracking_events(events: list[ShippoTrackingEvent]) -> list[ShippoTrackingEvent]:
+    """Return events oldest-first by ``status_date``, as Shippo's ``tracking_history`` is.
+
+    Records copied from the USPS and FedEx tracking APIs, which list events
+    newest-first, can hold them in the opposite order. Events without a
+    ``status_date`` go first; the sort is stable, so equal dates keep their order.
+    """
+    return sorted(events, key=lambda e: (e.status_date is not None, e.status_date or datetime.min.replace(tzinfo=UTC)))
+
+
 class ShippoTrackingStatus(BaseModel):
     """Top-level tracking status from the Shippo API.
 
@@ -291,6 +301,12 @@ class ShippoTrackingDetail(_FiredanticBase):  # type: ignore[misc]
 
     model_config = ConfigDict(extra="allow")
 
+    @field_validator("tracking_events", mode="after")
+    @classmethod
+    def _sort_tracking_events(cls, v: list[ShippoTrackingEvent]) -> list[ShippoTrackingEvent]:
+        """Keep events oldest-first, whatever order they were stored in."""
+        return sort_tracking_events(v)
+
     @model_validator(mode="before")
     @classmethod
     def _validate_id(cls, values: Any) -> Any:
@@ -320,6 +336,8 @@ class ShippoTrackingDetail(_FiredanticBase):  # type: ignore[misc]
             self.destination_country = response.address_to.country
 
         self.eta = response.eta
-        self.tracking_events = [ShippoTrackingEvent(**event.model_dump()) for event in response.tracking_history]
+        self.tracking_events = sort_tracking_events(
+            [ShippoTrackingEvent(**event.model_dump()) for event in response.tracking_history]
+        )
         self.updated_at = datetime.now(UTC)
         return self

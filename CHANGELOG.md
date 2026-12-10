@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `ShippoTrackingDetail.tracking_events` is always oldest-first by `status_date`,
+  matching Shippo's `tracking_history`. Records copied from the USPS and FedEx
+  tracking APIs held events newest-first, so code taking "the first event past
+  `PRE_TRANSIT`" as the pickup scan read the delivery scan instead. Events are
+  sorted when a record is loaded and in `update_from_response`; events without
+  a `status_date` go first. Load and re-save a record to fix its stored order.
+  New helper: `sort_tracking_events()`.
+
 ## [0.2.2] - 2026-12-09
 
 ### Changed

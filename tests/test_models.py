@@ -140,3 +140,40 @@ class TestShippoTrackingDetail:
         assert detail.tracking_number == "9400111899223456789012"
         assert detail.carrier == "usps"
         assert detail.status == "TRANSIT"
+
+
+class TestTrackingEventOrder:
+    """tracking_events are always oldest-first, as Shippo's tracking_history is."""
+
+    @staticmethod
+    def _event(day: int | None, status: str = "TRANSIT") -> dict:
+        return {"status": status, "status_date": None if day is None else datetime(2025, 8, day, tzinfo=UTC)}
+
+    def test_newest_first_events_are_sorted_on_load(self):
+        """Regression: records copied from the USPS/FedEx APIs stored events newest-first."""
+        detail = ShippoTrackingDetail(
+            tracking_number="T1",
+            carrier="usps",
+            tracking_events=[self._event(26, "DELIVERED"), self._event(25), self._event(23, "PRE_TRANSIT")],
+        )
+        assert [e.status for e in detail.tracking_events] == ["PRE_TRANSIT", "TRANSIT", "DELIVERED"]
+
+    def test_mixed_order_and_undated_events(self):
+        detail = ShippoTrackingDetail(
+            tracking_number="T2",
+            carrier="usps",
+            tracking_events=[self._event(25), self._event(None, "UNKNOWN"), self._event(24), self._event(26)],
+        )
+        assert [e.status_date.day if e.status_date else None for e in detail.tracking_events] == [None, 24, 25, 26]
+
+    def test_already_oldest_first_is_unchanged(self):
+        events = [self._event(23, "PRE_TRANSIT"), self._event(25), self._event(26, "DELIVERED")]
+        detail = ShippoTrackingDetail(tracking_number="T3", carrier="usps", tracking_events=events)
+        assert [e.status for e in detail.tracking_events] == ["PRE_TRANSIT", "TRANSIT", "DELIVERED"]
+
+    def test_update_from_response_sorts_history(self, sample_tracking_response):
+        sample_tracking_response.tracking_history.reverse()
+        detail = ShippoTrackingDetail(tracking_number="T4", carrier="usps")
+        detail.update_from_response(sample_tracking_response)
+        dates = [e.status_date for e in detail.tracking_events]
+        assert dates == sorted(dates)
