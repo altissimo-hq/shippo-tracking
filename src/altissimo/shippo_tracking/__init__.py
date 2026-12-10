@@ -17,6 +17,7 @@ __all__ = [
     "ShippoTrackingStatus",
     "ShippoTrackingStatusEnum",
     "ShippoWebhookEvent",
+    "sort_tracking_events",
 ]
 
 
@@ -37,6 +38,7 @@ def __getattr__(name: str) -> Any:
         "ShippoTrackingStatus",
         "ShippoTrackingStatusEnum",
         "ShippoWebhookEvent",
+        "sort_tracking_events",
     }:
         from . import models
 
