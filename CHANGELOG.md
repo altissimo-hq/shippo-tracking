@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-09
+
 ### Fixed
 
 - `ShippoTrackingDetail.tracking_events` is always oldest-first by `status_date`,
@@ -54,6 +56,7 @@ name is unchanged (`altissimo.shippo_tracking`).
 - A publish workflow that uploads tagged releases (`v*`) to PyPI, and the
   current branch to TestPyPI when run by hand, through Trusted Publishing.
 
-[Unreleased]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/altissimo-hq/shippo-tracking/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/altissimo-hq/shippo-tracking/releases/tag/v0.2.1
