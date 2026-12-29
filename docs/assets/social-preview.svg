@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640"
+  width="1280" height="640" role="img" aria-labelledby="sp-title sp-desc">
+  <title id="sp-title">altissimo-shippo-tracking — altissimo-hq/shippo-tracking</title>
+  <desc id="sp-desc">GitHub social preview card for altissimo-hq/shippo-tracking: Shippo shipping and parcel tracking client with optional Firestore persistence</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#0d9488" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="emblem-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#115e59" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="emblem-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <style>
+      .eyebrow { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; fill: #2dd4bf; letter-spacing: 0.08em; }
+      .title { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 800; fill: #f8fafc; letter-spacing: -0.02em; }
+      .subtitle { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 400; fill: #cbd5e1; }
+      .tagline { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 500; fill: #94a3b8; }
+      .footer { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 500; fill: #64748b; }
+      .pill { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+      .pill-accent { fill: #134e4a; stroke: #14b8a6; stroke-width: 1.5; }
+      .pill-text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #e2e8f0; }
+      .pill-text-accent {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 600; fill: #99f6e4;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="url(#bg-grad)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- Subtle frame accent -->
+  <rect x="28" y="28" width="1224" height="584" rx="20"
+    fill="none" stroke="#334155" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Left Content -->
+  <text x="92" y="164" class="eyebrow" style="font-size:18px">ALTISSIMO · OPEN SOURCE PYTHON</text>
+  <text x="92" y="232" class="title" style="font-size:56px">altissimo-shippo-tracking</text>
+  <text x="92" y="282" class="subtitle" style="font-size:27px">Shippo shipping and parcel tracking client with optional</text>
+  <text x="92" y="318" class="subtitle" style="font-size:27px">Firestore persistence</text>
+
+  <!-- Pill Row -->
+  <rect x="92" y="356" width="84" height="42" rx="21" class="pill-accent"/>
+  <text x="134.0" y="383" text-anchor="middle" class="pill-text-accent">PyPI</text>
+  <rect x="188" y="356" width="132" height="42" rx="21" class="pill"/>
+  <text x="254.0" y="383" text-anchor="middle" class="pill-text">Shippo API</text>
+  <rect x="332" y="356" width="209" height="42" rx="21" class="pill"/>
+  <text x="436.5" y="383" text-anchor="middle" class="pill-text">Optional Firestore</text>
+  <rect x="553" y="356" width="152" height="42" rx="21" class="pill"/>
+  <text x="629.0" y="383" text-anchor="middle" class="pill-text">Python 3.11+</text>
+
+  <!-- Footer -->
+  <text x="92" y="522" class="tagline" style="font-size:18px">pip install altissimo-shippo-tracking  ·  pypi.org/project/altissimo-shippo-tracking</text>
+  <text x="92" y="552" class="footer" style="font-size:16px">github.com/altissimo-hq/shippo-tracking  ·  Apache-2.0</text>
+
+  <!-- Right Emblem (shipping) -->
+  <g transform="translate(880, 148)">
+    <circle cx="150" cy="160" r="148" fill="none" stroke="#14b8a6" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="150" cy="160" r="118" fill="none" stroke="#5eead4" stroke-opacity="0.24" stroke-width="1.5"/>
+    <circle cx="28" cy="90" r="7.5" fill="#2dd4bf"/>
+    <circle cx="272" cy="90" r="7.5" fill="#60a5fa"/>
+    <circle cx="272" cy="230" r="7.5" fill="#fbbf24"/>
+    <circle cx="28" cy="230" r="7.5" fill="#2dd4bf"/>
+    <polygon points="150,74 226,116 226,204 150,246 74,204 74,116" fill="url(#emblem-fill)" stroke="url(#emblem-stroke)" stroke-width="4" stroke-linejoin="round"/>
+    <polyline points="74,116 150,158 226,116" fill="none" stroke="#ccfbf1" stroke-width="3.5" stroke-linejoin="round"/>
+    <line x1="150" y1="158" x2="150" y2="246" stroke="#ccfbf1" stroke-width="3.5"/>
+    <line x1="112" y1="95" x2="188" y2="137" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="150" cy="158" r="10" fill="#0d9488" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+</svg>
